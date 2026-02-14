@@ -6,7 +6,9 @@ This guide explains how to identify, configure, and safely mount NTFS partitions
 
 ### 🔍 1. Identify Partition UUIDs
 
-First, list your block devices to find the **UUID** and **NAME** of the partition you want to mount.
+First, list your block devices to find the **UUID** and **NAME** (e.g., `/dev/sdb1`) of the partition you want to mount.
+
+> ❗ **Note:** The **NAME** found here is the `<DEVICE_PATH>` required in Step 5.
 
 ```bash
 lsblk -o NAME,SIZE,FSAVAIL,FSUSE%,UUID,MOUNTPOINTS
@@ -79,6 +81,9 @@ sudo nano /etc/systemd/system/fix-ntfs.service
 
 
 2. **Paste the following configuration:**
+> ❗ **Note:** Use the `<DEVICE_PATH>` identified in **Step 1** (e.g., `/dev/nvme0n1p3`).
+
+
 ```ini
 [Unit]
 Description=Clear Dirty Bit from NTFS Disks
@@ -86,7 +91,7 @@ Before=local-fs.target
 
 [Service]
 Type=oneshot
-# Add one line per partition using the device NAME (e.g., /dev/sda1)
+# Add one line per partition using the device NAME identified in Step 1
 # ExecStartPre=-/usr/bin/ntfsfix --clear-dirty <DEVICE_PATH>
 ExecStartPre=-/usr/bin/ntfsfix --clear-dirty /dev/nvme0n1p3
 
