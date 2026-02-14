@@ -64,6 +64,7 @@ find /usr -name "*frame_generation.json"
 
 
 *Example output:* `/usr/share/vulkan/implicit_layer.d/VkLayer_LS_frame_generation.json`
+
 4. **Symlink:** Create a symbolic link to your local Vulkan directory:
 ```bash
 ln -s /usr/share/vulkan/implicit_layer.d/VkLayer_LS_frame_generation.json ~/.local/share/vulkan/implicit_layer.d/
