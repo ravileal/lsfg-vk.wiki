@@ -80,6 +80,9 @@ To enable the layer for a specific game, follow these steps:
 
 1. Open **Steam Library**.
 2. **Right-click** your game > **Properties** > **General**.
+
+<img width="384" height="216" alt="image" src="https://github.com/user-attachments/assets/30751e23-627b-4ba0-8618-099605b6f011" />
+
 3. In **Launch Options**, use the following template:
 
 #### Template
@@ -87,6 +90,9 @@ To enable the layer for a specific game, follow these steps:
 `LSFG_PROCESS=<GAMENAME> MANGOHUD=1 %command%`
 
 Ps.: <GAMENAME> is only a identifier to select process of game on LSFG-VK
+
+<img width="864" height="504" alt="image" src="https://github.com/user-attachments/assets/8758276d-7097-43a5-a496-256a3f03956f" />
+
 
 #### Example (Arc Raiders)
 
@@ -100,4 +106,5 @@ When configuring your profile within the tool:
 
 * **Profile Name:** Match the `<GAMENAME>` used in your launch options (e.g., `ARCRIDERS`).
 
-Would you like me to create a troubleshooting section for common Vulkan layer errors?
+<img width="1090" height="564" alt="image" src="https://github.com/user-attachments/assets/a390d2d1-1631-4db4-8f71-c792f4b81625" />
+
