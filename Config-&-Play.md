@@ -86,6 +86,8 @@ To enable the layer for a specific game, follow these steps:
 
 `LSFG_PROCESS=<GAMENAME> MANGOHUD=1 %command%`
 
+Ps.: <GAMENAME> is only a identifier to select process of game on LSFG-VK
+
 #### Example (Arc Raiders)
 
 `LSFG_PROCESS=ARCRIDERS MANGOHUD=1 %command%`
