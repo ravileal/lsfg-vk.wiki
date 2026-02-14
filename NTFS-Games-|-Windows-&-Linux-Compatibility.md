@@ -108,9 +108,3 @@ sudo systemctl start fix-ntfs.service
 ```
 
 
-
----
-
-⭐ **Pro-tip:** Use `nofail` in your fstab (as shown in the template) so that your system still boots even if the external drive is unplugged! 🚀
-
-Would you like me to generate a summary table comparing `ntfs-3g` versus the newer `ntfs3` driver?
