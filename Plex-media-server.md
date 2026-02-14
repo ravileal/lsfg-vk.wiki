@@ -1,39 +1,57 @@
 ## 🎬 Plex Media Server Docker Guide
 
-This guide covers the deployment of Plex Media Server using Docker Compose, optimized for performance and seamless integration with your NTFS mounts on Arch Linux.
+This guide covers the deployment of Plex Media Server using Docker Compose. It is designed to be modular: choose the **Standard** path for local storage or the **Advanced** path for external/NTFS mounts.
 
 ---
 
-### 📂 1. Directory Structure
+### 📦 0. Install Docker & Docker Compose
 
-Organize your configuration and media paths. Keeping the `docker-compose.yml` in a dedicated "stack" folder simplifies management and backups.
+Before starting, ensure Docker is installed. Here are the commands for the main distributions:
+
+#### **Arch Linux**
 
 ```bash
-# Create project folder structure
+sudo pacman -S docker docker-compose
+```
+
+#### **Debian / Ubuntu**
+
+```bash
+sudo apt update
+sudo apt install docker.io docker-compose-v2
+```
+
+#### **Fedora**
+
+```bash
+sudo dnf install moby-engine docker-compose-v2
+```
+
+
+#### **Enable and fix permissions**
+```bash
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER  # Log out and back in after this
+```
+
+
+---
+
+### 📂 1. Project Structure
+
+```bash
 mkdir -p /opt/stacks/plex/config
 mkdir -p /opt/stacks/plex/transcode
-
-# Navigate to the project directory
 cd /opt/stacks/plex
 
 ```
 
 ---
 
-### ✍️ 2. Configure docker-compose.yml
+### ✍️ 2. The docker-compose.yml
 
-Plex requires access to your media files and persistent storage for its metadata (posters, watch history).
-
-1. **Create the file:**
-
-```bash
-nano docker-compose.yml
-
-```
-
-2. **Paste the configuration (80/20 Template):**
-
-> ❗ **Note:** Ensure the mapped volumes match the `<MOUNT_DIR>` defined in your **fstab**.
+1. **Create the file:** `nano docker-compose.yml`
+2. **Configuration Template:**
 
 ```yaml
 services:
@@ -42,63 +60,64 @@ services:
     container_name: plex
     network_mode: host
     environment:
-      - PUID=1000 # Must match the UID in your fstab
-      - PGID=1000 # Must match the GID in your fstab
+      - PUID=1000 
+      - PGID=1000 
       - TZ=America/Fortaleza
       - VERSION=docker
     volumes:
       - ./config:/config
       - ./transcode:/transcode
-      # Map your NTFS mount points here:
-      - /mnt/hdd_storage/Video/Plex/Anime:/animes
-      - /mnt/hdd_storage/Video/Plex/Movies:/movies
+      # --- CHOOSE YOUR PATH ---
+      # OPTION A: Local Directory (Standard)
+      # - ~/videos:/videos
+      # OPTION B: Mounted Drive (Advanced - see Step 5)
+      # - /mnt/hdd_storage/animes:/animes_external
     restart: unless-stopped
 
 ```
 
 ---
 
-### 🚀 3. Deploy the Container
-
-Launch the service. Docker will pull the image and start the server in the background.
+### 🚀 3. Deploy
 
 ```bash
-# Start the container in detached mode
 docker compose up -d
 
 ```
 
-* **Verify status:**
+---
 
-```bash
-docker ps | grep plex
+### ⚠️ 4. Local vs. Mounted Storage: What you need to know
 
-```
+It is crucial to distinguish between these two scenarios to avoid data loss or library errors:
+
+#### **Scenario A: Local Directory**
+
+* **Complexity:** Low.
+* **Steps needed:** Steps 1, 2, and 3 only.
+* **Risk:** None. If the folder exists, Plex sees it.
+
+#### **Scenario B: External/Mounted Drive (NTFS/Extra HDD)**
+
+* **Complexity:** Medium.
+* **Steps needed:** Must include **Step 5 (Systemd Dependency)**.
+* **Risk:** **High.** If Docker starts before the drive is mounted, it might create a "fake" empty folder on your SSD. Plex will think your files were deleted and might wipe your metadata/posters.
 
 ---
 
-### 🌐 4. Initial Setup & Access
+### 🛠️ 5. Advanced: Critical Mount Dependency
 
-Plex will be available on your local network. Use a web browser to claim your server and link your account.
+**Skip this if you are using Local Storage.** If using an external drive, force Docker to wait for the mount:
 
-* **Access URL:** `http://localhost:32400/web` or `http://<SERVER_IP>:32400/web`
-
----
-
-### 🛠️ 5. Advanced: Mount Dependency (Systemd)
-
-To prevent Plex from starting **before** your NTFS drives are mounted (which could lead to empty libraries or "ghost" folders), add a systemd dependency.
-
-1. **Edit the Docker service override:**
+1. **Edit Docker Override:**
 
 ```bash
 sudo systemctl edit docker.service
 
 ```
 
-2. **Add the mount dependency:**
-
-> ❗ **Note:** Systemd unit names for mounts are the path escaped with hyphens (e.g., `/mnt/hdd_storage` becomes `mnt-hdd_storage.mount`).
+2. **Add the Dependency:**
+Replace `mnt-hdd_storage.mount` with your specific mount unit (use `systemctl list-units --type=mount` to find yours).
 
 ```ini
 [Unit]
@@ -107,7 +126,7 @@ Requires=mnt-hdd_storage.mount
 
 ```
 
-3. **Reload Systemd:**
+3. **Reload:**
 
 ```bash
 sudo systemctl daemon-reload
@@ -116,8 +135,7 @@ sudo systemctl daemon-reload
 
 ---
 
-### 🧪 6. Common Troubleshooting
+### 🧪 6. Troubleshooting
 
-* **Permission Denied:** Double-check that the `PUID` in your YAML matches the owner of the files on the NTFS drive.
-* **Empty Library:** Inside the Plex Web UI, make sure you add the folder `/animes` (the path inside the container) and not the host path `/mnt/hdd_storage/...`.
-* **High CPU / Buffering:** Ensure the `/transcode` volume is located on an SSD to handle temporary video chunks efficiently.
+* **Permission Denied:** Run `id` in your terminal and ensure `PUID` and `PGID` in the YAML match your user's ID.
+* **Transcoding:** For better performance, keep the `./transcode` folder on an SSD, even if the library is on an HDD.
