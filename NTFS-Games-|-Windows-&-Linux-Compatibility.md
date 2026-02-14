@@ -1,6 +1,6 @@
 ## 🗄️ NTFS Partition Auto-Mount Guide
 
-This guide explains how to identify, configure, and safely mount NTFS partitions on Linux, including a fix for Windows "Dirty Bit" (hibernation) issues.
+This guide explains how to identify, configure, and safely mount NTFS partitions on Linux, including a fix for Windows "Dirty Bit" (hibernation) issues and Steam Proton compatibility.
 
 ---
 
@@ -48,41 +48,62 @@ Edit the `/etc/fstab` file to ensure the drive mounts automatically on boot.
 
 ---
 
-### 🧪 4. Verify Configuration
+### 🎮 4. Steam Proton & Anti-Cheat Fix (NTFS)
+
+If you are using an NTFS partition for Steam games, you **must** link the `compatdata` folder to a Linux-native partition (like BTRFS or Ext4) to avoid "Operation not permitted" errors and Anti-Cheat (EAC/BattlEye) failures.
+
+1. **Ensure the local directory exists:**
+
+```bash
+mkdir -p ~/.steam/steam/steamapps/compatdata
+
+```
+
+2. **Run the Symlink Fix:**
+
+> ⚠️ **Warning:** Close Steam before running this. This will replace the NTFS `compatdata` folder with a link to your Linux SSD.
+
+```bash
+rm -rf /mnt/games/SteamLibrary/steamapps/compatdata && ln -s ~/.steam/steam/steamapps/compatdata /mnt/games/SteamLibrary/steamapps/compatdata
+
+```
+
+---
+
+### 🧪 5. Verify Configuration
 
 Before rebooting, always verify your syntax to avoid boot loops.
 
 * **Check Syntax:**
+
 ```bash
 sudo findmnt --verify
 
 ```
 
-
 * **Test Mount:**
+
 ```bash
 sudo mount -a
 
 ```
 
-
-
 ---
 
-### 🛠️ 5. Advanced: Fix NTFS "Dirty Bit" (Windows Hibernation)
+### 🛠️ 6. Advanced: Fix NTFS "Dirty Bit" (Windows Hibernation)
 
 If Windows was not shut down completely, Linux may refuse to mount the partition. Create a systemd service to clear the "dirty bit" automatically.
 
 1. **Create the service file:**
+
 ```bash
 sudo nano /etc/systemd/system/fix-ntfs.service
 
 ```
 
-
 2. **Paste the following configuration:**
-> ❗ **Note:** Use the `<DEVICE_PATH>` identified in **Step 1** (e.g., `/dev/nvme0n1p3`).
 
+> ❗ **Note:** Use the `<DEVICE_PATH>` identified in **Step 1** (e.g., `/dev/nvme0n1p3`).
 
 ```ini
 [Unit]
@@ -103,13 +124,11 @@ WantedBy=multi-user.target
 
 ```
 
-
 3. **Enable and Start:**
+
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable fix-ntfs.service
 sudo systemctl start fix-ntfs.service
 
 ```
-
-
