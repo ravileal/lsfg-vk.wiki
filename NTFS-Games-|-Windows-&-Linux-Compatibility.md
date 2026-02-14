@@ -64,7 +64,7 @@ mkdir -p ~/.steam/steam/steamapps/compatdata
 > ⚠️ **Warning:** Close Steam before running this. This will replace the NTFS `compatdata` folder with a link to your Linux SSD.
 
 ```bash
-rm -rf /mnt/games/SteamLibrary/steamapps/compatdata && ln -s ~/.steam/steam/steamapps/compatdata /mnt/games/SteamLibrary/steamapps/compatdata
+rm -rf /mnt/games/SteamLibrary/steamapps/compatdata && rm -rf ~/.steam/steam/steamapps/compatdata && ln -s ~/.steam/steam/steamapps/compatdata /mnt/games/SteamLibrary/steamapps/compatdata
 
 ```
 
