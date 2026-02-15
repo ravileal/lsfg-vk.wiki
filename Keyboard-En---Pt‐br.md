@@ -11,10 +11,16 @@
 
 Since your image shows you already have "English (US)" listed but you want to ensure it is using the **dead keys** variant:
 
+<img width="941" height="692" alt="image" src="https://github.com/user-attachments/assets/1e95ef83-0280-43f0-9bac-07868dd7c01f" />
+
+
 1. Click the **+ Add...** button on the right side of the Layouts bar.
 2. In the search box, type `English (US)`.
 3. In the **Variant** dropdown menu, look specifically for:
 * `English (US, intl., with dead keys)`
+
+<img width="940" height="688" alt="image" src="https://github.com/user-attachments/assets/80d89cbf-8905-46b1-9d5e-f4f78ed5f3de" />
+
 
 
 4. Click **Add**.
