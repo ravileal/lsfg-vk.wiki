@@ -6,7 +6,7 @@ Before starting, ensure you have the necessary tools installed on your system (l
 2. Consolidate your Vulkan layer manifests to a single system directory to avoid duplicates:
 
 ```bash
-sudo mv ~/.local/share/vulkan/implicit_layer.d/* /usr/share/vulkan/implicit_layer.d/
+rm ~/.local/share/vulkan/implicit_layer.d/* && ln -s /usr/share/vulkan/implicit_layer.d/{MangoHud*,steam*,VkLayer_LS_frame_generation*} ~/.local/share/vulkan/implicit_layer.d/
 ```
 
 3. Install the Vulkan Development development tools:
