@@ -1,4 +1,4 @@
-### 🟢 Step 1: Prepare the Environment
+### 📦 Step 1: Prepare the Environment
 
 Before starting, ensure you have the necessary tools installed on your system (like **MangoHud**, **LSFG-VK**, and **Steam**).
 
@@ -25,7 +25,7 @@ sudo pacman -S vulkan-devel
 
 ---
 
-### 🟢 Step 2: Unlock and Open Vulkan Configurator
+### 🛠️ Step 2: Unlock and Open Vulkan Configurator
 
 If the configurator is stuck or "already running" in the background:
 
@@ -38,8 +38,8 @@ kill -9 $(pgrep -i vkconfig-gui) && vkconfig gui
 2. The **Vulkan Configurator** window will open. ✅
 
 ---
-
-### 🟢 Step 3: Organizing the Layer Order
+ 
+### ⚙️ Step 3: Organizing the Layer Order
 
 In the bottom-left box, **"Vulkan Layers Selection and Execution Order"**, you need to drag and drop the layers to control the "Data Flow".
 
@@ -56,7 +56,7 @@ In the bottom-left box, **"Vulkan Layers Selection and Execution Order"**, you n
 <img width="981" height="150" alt="image" src="https://github.com/user-attachments/assets/c2daff55-f22b-4daf-8dd4-999e82673302" />
 
 
-#### 🧪 **MangoHud > LSFG > SteamOverlay**
+#### 🟢 **MangoHud > LSFG > SteamOverlay**
 
 <img width="730" height="535" alt="image" src="https://github.com/user-attachments/assets/6222aa5f-b317-453a-9889-16f459ea51d9" />
 
@@ -72,7 +72,7 @@ In the bottom-left box, **"Vulkan Layers Selection and Execution Order"**, you n
 
 ---
 
-### 🟢 Step 4: Apply and Test
+### 🧪 Step 4: Apply and Test
 
 1. Click the **Apply** or **Fully Enabled** button.
 2. Launch your game or a test app like `vkcube`.
