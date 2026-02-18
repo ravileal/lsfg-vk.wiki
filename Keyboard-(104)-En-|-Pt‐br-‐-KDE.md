@@ -1,7 +1,3 @@
-⭐ **Keyboard Layout Configuration Guide** ⭐
-
----
-
 ### 🟢 Step 1: Access Layout Settings
 
 1. Look at the **Layouts** section in the middle of your screen.
