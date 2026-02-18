@@ -41,16 +41,20 @@ In the bottom-left box, **"Vulkan Layers Selection and Execution Order"**, you n
 
 #### 🔴 **Original State (Default)**
 
+<img width="730" height="535" alt="image" src="https://github.com/user-attachments/assets/39cd0937-f1b4-4dab-a7d8-5f9a3d6e0888" />
+
 *In this order, layers often conflict or show redundant information.*
 
 1. `VK_LAYER_LS_frame_generation` 🚀
 2. `VK_LAYER_VALVE_steam_*` 🔵
 3. `VK_LAYER_VALVE_MANGOHUD_overlay*` 🟢
 
+<img width="1600" height="146" alt="image" src="https://github.com/user-attachments/assets/982ad36e-0781-46f1-8868-68cf3a1b3315" />
+
 
 #### 🧪 **Option A: MangoHud > LSFG > SteamOverlay**
 
-<img width="1043" height="765" alt="image" src="https://github.com/user-attachments/assets/6222aa5f-b317-453a-9889-16f459ea51d9" />
+<img width="730" height="535" alt="image" src="https://github.com/user-attachments/assets/6222aa5f-b317-453a-9889-16f459ea51d9" />
 
 *Use this to see how many FPS your hardware is actually producing.*
 
