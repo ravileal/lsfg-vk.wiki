@@ -31,9 +31,9 @@ sudo dnf install moby-engine docker-compose-v2
 #### **Enable and fix permissions**
 ```bash
 sudo systemctl enable --now docker
-sudo usermod -aG docker $USER  # Log out and back in after this
+sudo usermod -aG docker $USER  
 ```
-
+_Log out and back in after this_
 
 ---
 
