@@ -1,5 +1,3 @@
-## 🎬 Plex Media Server Docker Guide
-
 This guide covers the deployment of Plex Media Server using Docker Compose. It is designed to be modular: choose the **Standard** path for local storage or the **Advanced** path for external/NTFS mounts.
 
 ---
