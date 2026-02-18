@@ -39,10 +39,3 @@ If you have multiple English layouts and want to avoid confusion:
 
 2. Click the **Apply** button in the bottom right corner of the window. ✅
 
----
-
-### ❗ Quick Tips for Dislexia Reading
-
-* 🚀 **Test area:** Use the "Test area" box in the middle of your screen to try typing characters like `á`, `ñ`, or `ç`.
-* ⌨️ **Dead Keys:** To type `á`, press `'` then `a`. To type `ç`, press `'` then `c`.
-* ⚠ **Shortcut:** Your current layout switching shortcut is set to `Meta+Alt+K`.
