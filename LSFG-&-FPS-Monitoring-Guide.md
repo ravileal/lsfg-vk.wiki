@@ -9,11 +9,15 @@ Before starting, ensure you have the necessary tools installed on your system (l
 1. Open your terminal.
 2. Consolidate your Vulkan layer manifests to a single system directory to avoid duplicates:
 
-> `sudo mv ~/.local/share/vulkan/implicit_layer.d/* /usr/share/vulkan/implicit_layer.d/`
+```bash
+sudo mv ~/.local/share/vulkan/implicit_layer.d/* /usr/share/vulkan/implicit_layer.d/
+```
 
 3. Install the Vulkan Development development tools:
 
-> `sudo pacman -S vulkan-devel` (Arch/CachyOS)
+```bash
+sudo pacman -S vulkan-devel
+```
 
 ---
 
@@ -23,7 +27,9 @@ If the configurator is stuck or "already running" in the background:
 
 1. Run this "sniper" command to clear any ghost processes:
 
-> `kill -9 $(pgrep -i vkconfig-gui) && vkconfig gui`
+```bash
+kill -9 $(pgrep -i vkconfig-gui) && vkconfig gui
+```
 
 2. The **Vulkan Configurator** window will open. ✅
 
@@ -33,7 +39,18 @@ If the configurator is stuck or "already running" in the background:
 
 In the bottom-left box, **"Vulkan Layers Selection and Execution Order"**, you need to drag and drop the layers to control the "Data Flow".
 
-#### 🧪 **Option A: Monitor Real Game Performance**
+#### 🔴 **Original State (Default)**
+
+*In this order, layers often conflict or show redundant information.*
+
+1. `VK_LAYER_LS_frame_generation` 🚀
+2. `VK_LAYER_VALVE_steam_*` 🔵
+3. `VK_LAYER_VALVE_MANGOHUD_overlay*` 🟢
+
+
+#### 🧪 **Option A: MangoHud > LSFG > SteamOverlay**
+
+<img width="1043" height="765" alt="image" src="https://github.com/user-attachments/assets/6222aa5f-b317-453a-9889-16f459ea51d9" />
 
 *Use this to see how many FPS your hardware is actually producing.*
 
@@ -43,7 +60,10 @@ In the bottom-left box, **"Vulkan Layers Selection and Execution Order"**, you n
 
 * **Result:** **MangoHud** shows the **Original FPS**. **Steam Overlay** shows the **Generated FPS**.
 
-#### 🧪 **Option B: Monitor Final Fluidity**
+<img width="1600" height="151" alt="image" src="https://github.com/user-attachments/assets/7890e707-0eb7-4e63-a731-b98f1fa56adc" />
+
+
+#### 🧪 **Option B: SteamOverlay > LSFG > MangoHud**
 
 *Use this to see the total FPS after Frame Generation.*
 
@@ -61,15 +81,6 @@ In the bottom-left box, **"Vulkan Layers Selection and Execution Order"**, you n
 2. Launch your game or a test app like `vkcube`.
 3. Verify if the FPS numbers match your chosen configuration.
 
----
 
-### ❗ Quick Tips for Dyslexia Reading
 
-* 🟢 **Green Layers:** Usually represent monitoring/HUDs.
-* 🚀 **Rocket (LSFG):** This is the "Engine" that changes the data flow.
-* ⚠ **Important:** The layer at the **TOP** reads the data first (Raw data). The layers below read what the top layers have already modified.
-* ✅ **Troubleshoot:** If the FPS looks wrong, run `vkconfig reset --hard` and start over.
 
----
-
-**Ficou do jeito que você imaginava? Se precisar, posso gerar o arquivo `.md` prontinho para você subir no seu GitHub ou documentação pessoal.**
