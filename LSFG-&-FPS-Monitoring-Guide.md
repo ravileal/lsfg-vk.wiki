@@ -1,7 +1,3 @@
-# 🚀 **Vulkan Layers: LSFG & FPS Monitoring Guide** 🚀
-
----
-
 ### 🟢 Step 1: Prepare the Environment
 
 Before starting, ensure you have the necessary tools installed on your system (like **MangoHud**, **LSFG-VK**, and **Steam**).
