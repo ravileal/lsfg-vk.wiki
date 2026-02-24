@@ -40,11 +40,11 @@ Edit the `/etc/fstab` file to ensure the drive mounts automatically on boot.
 
 #### Template:
 
-`UUID=<PARTITION_UUID>  <MOUNT_DIR>  ntfs3  iocharset=utf8,uid=1000,gid=1000,umask=000,nohidden,nofail  0  0`
+`UUID=<PARTITION_UUID>  <MOUNT_DIR>  ntfs3  uid=1000,gid=1000,fmask=000,dmask=000,iocharset=utf8,nocase,force,nofail  0  0`
 
 #### Example:
 
-`UUID=180A8A430A8A1DBE  /mnt/windows  ntfs3  iocharset=utf8,uid=1000,gid=1000,umask=000,nohidden,nofail  0  0`
+`UUID=180A8A430A8A1DBE  /mnt/windows  ntfs3  uid=1000,gid=1000,fmask=000,dmask=000,iocharset=utf8,nocase,force,nofail  0  0`
 
 ---
 
