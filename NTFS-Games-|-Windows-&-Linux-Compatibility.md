@@ -9,7 +9,7 @@ This is the most efficient method. It uses a single command to create and run a 
 **Run this one-liner in your terminal:**
 
 ```bash
-cat << 'EOF' > ntfs_fixer.sh && chmod +x ntfs_fixer.sh && ./ntfs_fixer.sh
+cat << 'EOF' > ntfs_fixer.sh && chmod +x ntfs_fixer.sh
 ```
 ```bash
 #!/bin/bash
@@ -51,6 +51,9 @@ sudo systemctl daemon-reload && sudo mount -a
 echo "✅ Done: $MNT"
 EOF
 
+```
+```bash
+./ntfs_fixer.sh
 ```
 
 ---
