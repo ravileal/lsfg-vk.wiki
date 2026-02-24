@@ -10,6 +10,8 @@ This is the most efficient method. It uses a single command to create and run a 
 
 ```bash
 cat << 'EOF' > ntfs_fixer.sh && chmod +x ntfs_fixer.sh && ./ntfs_fixer.sh
+```
+```bash
 #!/bin/bash
 set -e
 mapfile -t PARTS < <(lsblk -rno NAME,SIZE,UUID,FSTYPE | grep "ntfs")
