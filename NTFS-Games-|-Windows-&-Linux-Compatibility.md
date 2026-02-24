@@ -30,6 +30,8 @@ mkdir -p /mnt/hdd_storage
 
 ```
 
+Here is the corrected section of your tutorial. I replaced the symlink workaround with the **Bind Mount** approach, which is much more robust for NTFS drives, and kept everything in English as requested.
+
 ---
 
 ### ✍️ 3. Configure fstab (Auto-Mount)
@@ -44,32 +46,48 @@ Edit the `/etc/fstab` file to ensure the drive mounts automatically on boot.
 
 #### Example:
 
-`UUID=180A8A430A8A1DBE  /mnt/windows  ntfs3  uid=1000,gid=1000,fmask=000,dmask=000,iocharset=utf8,nocase,force,nofail  0  0`
+`UUID=840C13370C1323A8  /mnt/games  ntfs3  uid=1000,gid=1000,fmask=000,dmask=000,iocharset=utf8,nocase,force,nofail  0  0`
 
 ---
 
 ### 🎮 4. Steam Proton & Anti-Cheat Fix (NTFS)
 
-If you are using an NTFS partition for Steam games, you **must** link the `compatdata` folder to a Linux-native partition (like BTRFS or Ext4) to avoid "Operation not permitted" errors and Anti-Cheat (EAC/BattlEye) failures.
+If you are using an NTFS partition for Steam games, Proton **will fail** to create prefixes due to NTFS's inability to handle Linux symlinks and special characters. Instead of using a fragile symlink, we use a **Bind Mount** to redirect the `compatdata` folder to your Linux-native partition (BTRFS/Ext4) at the kernel level.
 
-1. **Ensure the local directory exists:**
+1. **Prepare the directories:**
+Ensure the source folder on your SSD and the mount point on your NTFS drive exist.
 
 ```bash
+# Create the source folder on your Linux SSD
 mkdir -p ~/.steam/steam/steamapps/compatdata
+
+# Clean up and create the mount point on your NTFS drive
+sudo rm -rf /mnt/games/SteamLibrary/steamapps/compatdata
+mkdir -p /mnt/games/SteamLibrary/steamapps/compatdata
 
 ```
 
-2. **Run the Symlink Fix:**
+2. **Add the Bind Mount to fstab:**
+Add the following line to the **end** of your `/etc/fstab` file (below your drive mount lines). This ensures that while Steam thinks it is writing to the NTFS drive, the files are actually stored safely on your Linux partition.
 
-> ⚠️ **Warning:** Close Steam before running this. This will replace the NTFS `compatdata` folder with a link to your Linux SSD.
+> ⚠️ **Important:** You must use absolute paths (e.g., `/home/myuser/`) instead of `~`.
 
+#### Template:
 
-Template
-`rm -rf /mnt/games/SteamLibrary/steamapps/compatdata && rm -rf ~/.steam/steam/steamapps/compatdata/* && ln -s ~/.steam/steam/steamapps/compatdata <MOUNT_DIR>/<STEAM_PATH>`
+`<LINUX_SSD_PATH>  <NTFS_GAMES_PATH>/compatdata  none  bind,nofail  0  0`
 
-Example:
+#### Example:
+
+```text
+/home/myuser/.steam/steam/steamapps/compatdata  /mnt/games/SteamLibrary/steamapps/compatdata  none  bind,nofail  0  0
+
+```
+
+3. **Apply the changes:**
+
 ```bash
-rm -rf /mnt/games/SteamLibrary/steamapps/compatdata && rm -rf ~/.steam/steam/steamapps/compatdata/* && ln -s ~/.steam/steam/steamapps/compatdata /mnt/games/SteamLibrary/steamapps/compatdata
+sudo systemctl daemon-reload
+sudo mount -a
 
 ```
 
