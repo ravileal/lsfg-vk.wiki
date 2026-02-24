@@ -104,13 +104,6 @@ sudo findmnt --verify
 
 ```
 
-* **Test Mount:**
-
-```bash
-sudo mount -a
-
-```
-
 ---
 
 ### 🛠️ 6. Advanced: Fix NTFS "Dirty Bit" (Windows Hibernation)
